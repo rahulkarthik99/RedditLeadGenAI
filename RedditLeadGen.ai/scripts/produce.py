@@ -60,7 +60,7 @@ class B2BLeadFactory:
         self.modules = self.config["modules"]
         self.base_dir = None
         self.user_data = {}
-        
+
     def _load_config(self) -> Dict:
         """Load YAML configuration with fallback to default"""
         try:
@@ -82,21 +82,21 @@ class B2BLeadFactory:
         except Exception as e:
             console.print(f"[bold red]❌ YAML load error: {e}[/bold red]")
             sys.exit(1)
-    
+
     def _setup_output_directory(self) -> str:
         """Create timestamped output directory"""
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        
+
         # Get user's business name for personalization
         business_name = self.user_data.get('business_name', '').lower().replace(' ', '_')
         if business_name:
             base_dir = f"products/b2b_leads/{business_name}_{timestamp}"
         else:
             base_dir = f"products/b2b_leads/{timestamp}"
-            
+
         os.makedirs(base_dir, exist_ok=True)
         return base_dir
-    
+
     def _collect_user_input(self):
         """Interactive user input collection with rich prompts"""
         console.print(Panel.fit(
@@ -104,19 +104,19 @@ class B2BLeadFactory:
             "Let's configure your lead generation system",
             border_style="cyan"
         ))
-        
+
         # Business Information
         self.user_data['business_name'] = questionary.text(
             "What's your business/startup name?",
             default="My SaaS"
         ).ask()
-        
+
         self.user_data['niche'] = questionary.text(
             "Describe your B2B product/service in detail:",
             instruction="Example: 'AI-powered email marketing for Shopify stores' or 'DevOps monitoring tool for startups'",
             validate=lambda text: len(text) > 10 or "Please be more specific"
         ).ask()
-        
+
         self.user_data['target_audience'] = questionary.select(
             "Who is your ideal customer?",
             choices=[
@@ -130,20 +130,20 @@ class B2BLeadFactory:
                 "Other"
             ]
         ).ask()
-        
+
         if self.user_data['target_audience'] == "Other":
             self.user_data['target_audience'] = questionary.text("Enter your target audience:").ask()
-        
+
         self.user_data['customer_job_titles'] = questionary.text(
             "What job titles do your customers have? (comma separated)",
             default="Founder, CEO, CTO, Marketing Manager, Product Manager"
         ).ask()
-        
+
         self.user_data['pain_points'] = questionary.text(
             "What are your customers' main pain points? (comma separated)",
             instruction="Example: 'high churn, low conversion, technical debt'"
         ).ask()
-        
+
         # Business Stage
         self.user_data['business_stage'] = questionary.select(
             "What stage is your business in?",
@@ -154,37 +154,37 @@ class B2BLeadFactory:
                 "Scaling (100+ customers)"
             ]
         ).ask()
-        
+
         # Lead Generation Goals
         self.user_data['weekly_lead_goal'] = questionary.text(
             "How many leads do you want per week?",
             default="10"
         ).ask()
-        
+
         # Additional context
         self.user_data['competitors'] = questionary.text(
             "Who are your main competitors? (comma separated, optional)"
         ).ask()
-        
+
         # Remove quotes if user added them
         for key in ['niche', 'pain_points', 'customer_job_titles']:
             if self.user_data.get(key):
                 self.user_data[key] = self.user_data[key].strip("'\"")
-        
+
         console.print("\n[green]✅ Setup complete! Generating your custom lead system...[/green]\n")
-        
+
     def build_prompt(self, module: Dict, user_input: Dict) -> str:
         """Enhanced prompt builder with B2B context"""
-        
+
         # Format output structure
         output_items = []
         for item in module["output"]:
             for key, value in item.items():
                 formatted_key = key.replace('_', ' ').title()
                 output_items.append(f"### {formatted_key}\n{value}")
-        
+
         outputs = "\n\n".join(output_items)
-        
+
         # Build comprehensive context
         context = f"""
 BUSINESS CONTEXT:
@@ -199,7 +199,7 @@ BUSINESS CONTEXT:
 """
 
         prompt = f"""
-You are a B2B lead generation expert specializing in Reddit. Your task is to create a highly actionable, 
+You are a B2B lead generation expert specializing in Reddit. Your task is to create a highly actionable,
 data-driven lead generation system for a B2B business.
 
 {context}
@@ -231,13 +231,13 @@ TONE:
 - Results-oriented
 """
         return prompt
-    
+
     def generate_content(self, prompt: str, module_name: str) -> str:
         """Generate content with progress indication and retry logic"""
-        
+
         max_retries = 3
         retry_delay = 2
-        
+
         for attempt in range(max_retries):
             try:
                 with Progress(
@@ -246,7 +246,7 @@ TONE:
                     transient=True,
                 ) as progress:
                     progress.add_task(description=f"🤖 AI generating {module_name}...", total=None)
-                    
+
                     response = client.chat.completions.create(
                         model="llama-3.3-70b-versatile",
                         messages=[
@@ -257,9 +257,9 @@ TONE:
                         max_tokens=3000,
                         top_p=0.9
                     )
-                    
+
                     return response.choices[0].message.content
-                    
+
             except Exception as e:
                 if attempt < max_retries - 1:
                     console.print(f"  ⚠️  Attempt {attempt + 1} failed, retrying... ({e})")
@@ -267,44 +267,44 @@ TONE:
                 else:
                     console.print(f"  ❌ Failed to generate after {max_retries} attempts: {e}")
                     return f"# Error Generating Content\n\nFailed to generate content for {module_name}.\nError: {str(e)}"
-    
+
     def _markdown_to_html(self, markdown_text: str) -> str:
         """
         Convert markdown to HTML without external dependencies
         Handles basic markdown syntax commonly used in the output
         """
         html = markdown_text
-        
+
         # Code blocks (must be handled first)
         def replace_code_block(match):
             code = match.group(1)
             return f'<pre><code>{code}</code></pre>'
-        
+
         # Match ```code``` blocks
         pattern = r'```(.*?)```'
         html = re.sub(pattern, replace_code_block, html, flags=re.DOTALL)
-        
+
         # Inline code
         html = re.sub(r'`(.*?)`', r'<code>\1</code>', html)
-        
+
         # Headers
         html = re.sub(r'^### (.*?)$', r'<h3>\1</h3>', html, flags=re.MULTILINE)
         html = re.sub(r'^## (.*?)$', r'<h2>\1</h2>', html, flags=re.MULTILINE)
         html = re.sub(r'^# (.*?)$', r'<h1>\1</h1>', html, flags=re.MULTILINE)
-        
+
         # Bold
         html = re.sub(r'\*\*(.*?)\*\*', r'<strong>\1</strong>', html)
         html = re.sub(r'__(.*?)__', r'<strong>\1</strong>', html)
-        
+
         # Italic
         html = re.sub(r'\*(.*?)\*', r'<em>\1</em>', html)
         html = re.sub(r'_(.*?)_', r'<em>\1</em>', html)
-        
+
         # Lists
         lines = html.split('\n')
         in_list = False
         result_lines = []
-        
+
         for line in lines:
             # Unordered list
             match = re.match(r'^\s*[\*\-]\s+(.*)$', line)
@@ -318,16 +318,16 @@ TONE:
                     result_lines.append('</ul>')
                     in_list = False
                 result_lines.append(line)
-        
+
         if in_list:
             result_lines.append('</ul>')
-        
+
         html = '\n'.join(result_lines)
-        
+
         # Paragraphs
         lines = html.split('\n')
         result_lines = []
-        
+
         for line in lines:
             line = line.strip()
             if line and not line.startswith('<') and not line.endswith('>') and not line.startswith('</'):
@@ -337,14 +337,14 @@ TONE:
                     result_lines.append(line)
             else:
                 result_lines.append(line)
-        
+
         html = '\n'.join(result_lines)
-        
+
         return html
-    
+
     def generate_html_report(self) -> str:
         """Generate a beautiful HTML report for the lead system"""
-        
+
         html_template = """
 <!DOCTYPE html>
 <html lang="en">
@@ -362,13 +362,13 @@ TONE:
             --dark: #1f2937;
             --light: #f3f4f6;
         }
-        
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
             line-height: 1.6;
@@ -377,7 +377,7 @@ TONE:
             min-height: 100vh;
             padding: 2rem;
         }
-        
+
         .container {
             max-width: 1200px;
             margin: 0 auto;
@@ -386,19 +386,19 @@ TONE:
             box-shadow: 0 20px 60px rgba(0,0,0,0.3);
             overflow: hidden;
         }
-        
+
         .header {
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: white;
             padding: 3rem;
             text-align: center;
         }
-        
+
         .header h1 {
             font-size: 2.5rem;
             margin-bottom: 1rem;
         }
-        
+
         .header .badge {
             background: rgba(255,255,255,0.2);
             padding: 0.5rem 1rem;
@@ -406,7 +406,7 @@ TONE:
             display: inline-block;
             font-size: 0.9rem;
         }
-        
+
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -414,7 +414,7 @@ TONE:
             padding: 2rem;
             background: var(--light);
         }
-        
+
         .stat-card {
             background: white;
             padding: 1.5rem;
@@ -422,22 +422,22 @@ TONE:
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
             text-align: center;
         }
-        
+
         .stat-card .value {
             font-size: 2rem;
             font-weight: bold;
             color: var(--primary);
         }
-        
+
         .stat-card .label {
             color: #666;
             margin-top: 0.5rem;
         }
-        
+
         .modules {
             padding: 2rem;
         }
-        
+
         .module {
             background: white;
             border: 1px solid #e5e7eb;
@@ -445,7 +445,7 @@ TONE:
             margin-bottom: 2rem;
             overflow: hidden;
         }
-        
+
         .module-header {
             background: linear-gradient(135deg, #f8f9fa, #e9ecef);
             padding: 1.5rem;
@@ -455,7 +455,7 @@ TONE:
             align-items: center;
             justify-content: space-between;
         }
-        
+
         .module-header h2 {
             font-size: 1.5rem;
             color: var(--dark);
@@ -463,16 +463,16 @@ TONE:
             align-items: center;
             gap: 0.5rem;
         }
-        
+
         .module-content {
             padding: 2rem;
             display: none;
         }
-        
+
         .module-content.active {
             display: block;
         }
-        
+
         .toggle-btn {
             background: var(--primary);
             color: white;
@@ -482,37 +482,37 @@ TONE:
             cursor: pointer;
             font-size: 0.9rem;
         }
-        
+
         .markdown-body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
             line-height: 1.6;
         }
-        
-        .markdown-body h1 { 
-            font-size: 2em; 
+
+        .markdown-body h1 {
+            font-size: 2em;
             margin: 0.67em 0;
             color: var(--primary);
         }
-        .markdown-body h2 { 
-            font-size: 1.5em; 
+        .markdown-body h2 {
+            font-size: 1.5em;
             margin: 0.75em 0;
             color: var(--secondary);
         }
-        .markdown-body h3 { 
-            font-size: 1.25em; 
+        .markdown-body h3 {
+            font-size: 1.25em;
             margin: 1em 0;
             color: var(--dark);
         }
-        .markdown-body ul, .markdown-body ol { 
-            padding-left: 2em; 
-            margin: 1em 0; 
+        .markdown-body ul, .markdown-body ol {
+            padding-left: 2em;
+            margin: 1em 0;
         }
         .markdown-body li {
             margin: 0.5em 0;
         }
-        .markdown-body code { 
-            background: #f1f5f9; 
-            padding: 0.2em 0.4em; 
+        .markdown-body code {
+            background: #f1f5f9;
+            padding: 0.2em 0.4em;
             border-radius: 3px;
             font-family: 'Courier New', monospace;
             font-size: 0.9em;
@@ -531,7 +531,7 @@ TONE:
             color: #e2e8f0;
             padding: 0;
         }
-        
+
         .footer {
             background: var(--light);
             padding: 2rem;
@@ -539,7 +539,7 @@ TONE:
             color: #666;
             border-top: 1px solid #dee2e6;
         }
-        
+
         .print-btn {
             background: var(--success);
             color: white;
@@ -551,11 +551,11 @@ TONE:
             margin-top: 1rem;
             transition: transform 0.2s;
         }
-        
+
         .print-btn:hover {
             transform: translateY(-2px);
         }
-        
+
         @media print {
             body { background: white; padding: 0; }
             .container { box-shadow: none; }
@@ -572,7 +572,7 @@ TONE:
             <p class="badge">B2B Lead Generation System</p>
             <p>Generated on {{ generation_date }}</p>
         </div>
-        
+
         <div class="stats-grid">
             <div class="stat-card">
                 <div class="value">{{ weekly_lead_goal }}</div>
@@ -587,7 +587,7 @@ TONE:
                 <div class="label">Target Audience</div>
             </div>
         </div>
-        
+
         <div class="modules">
             {% for module in modules %}
             <div class="module">
@@ -603,22 +603,22 @@ TONE:
             </div>
             {% endfor %}
         </div>
-        
+
         <div class="footer">
             <button class="print-btn" onclick="window.print()">🖨️ Print / Save PDF</button>
             <p style="margin-top: 1rem;">Generated with B2B Lead Factory • Start finding your ideal customers today</p>
         </div>
     </div>
-    
+
     <script>
         function toggleModule(header) {
             const content = header.nextElementSibling;
             const btn = header.querySelector('.toggle-btn');
-            
+
             content.classList.toggle('active');
             btn.textContent = content.classList.contains('active') ? '▲' : '▼';
         }
-        
+
         // Open first module by default
         document.addEventListener('DOMContentLoaded', function() {
             const firstModule = document.querySelector('.module-content');
@@ -632,9 +632,9 @@ TONE:
 </body>
 </html>
         """
-        
+
         template = Template(html_template)
-        
+
         # Convert markdown content to HTML using our built-in converter
         modules_html = []
         for module in self.modules:
@@ -649,7 +649,7 @@ TONE:
                         'display_name': module['display_name'],
                         'content': html_content
                     })
-        
+
         html_output = template.render(
             business_name=self.user_data.get('business_name', 'My Business'),
             generation_date=datetime.now().strftime('%B %d, %Y at %I:%M %p'),
@@ -658,12 +658,12 @@ TONE:
             modules_count=len(modules_html),
             modules=modules_html
         )
-        
+
         return html_output
-    
+
     def run(self):
         """Main execution flow"""
-        
+
         # Display banner
         console.print(Panel.fit(
             "[bold cyan]╔════════════════════════════════════════╗\n"
@@ -672,22 +672,22 @@ TONE:
             "╚════════════════════════════════════════╝[/bold cyan]",
             border_style="cyan"
         ))
-        
+
         # Collect user input
         self._collect_user_input()
-        
+
         # Setup output directory
         self.base_dir = self._setup_output_directory()
-        
+
         console.print(f"📁 [dim]Output directory: {self.base_dir}[/dim]")
-        
+
         # Save user data
         with open(f"{self.base_dir}/user_profile.json", "w", encoding="utf-8") as f:
             json.dump(self.user_data, f, indent=2, ensure_ascii=False)
-        
+
         # Generate modules with progress
         console.print("\n[bold cyan]🔨 Generating Your Lead Generation System[/bold cyan]")
-        
+
         module_results = []
         with Progress(
             SpinnerColumn(),
@@ -695,33 +695,33 @@ TONE:
             BarColumn(),
             console=console
         ) as progress:
-            
+
             task = progress.add_task(
                 description="Processing modules...",
                 total=len(self.modules)
             )
-            
+
             for module in self.modules:
                 progress.update(task, description=f"📝 {module['display_name']}")
-                
+
                 prompt = self.build_prompt(module, self.user_data)
                 result = self.generate_content(prompt, module['name'])
-                
+
                 folder = f"{self.base_dir}/analysis_engine"
                 os.makedirs(folder, exist_ok=True)
-                
+
                 file_path = f"{folder}/{module['name']}.md"
                 with open(file_path, "w", encoding="utf-8") as f:
                     f.write(result)
-                
+
                 module_results.append({
                     'name': module['name'],
                     'display_name': module['display_name'],
                     'file': file_path
                 })
-                
+
                 progress.update(task, advance=1)
-        
+
         # Generate summary
         summary = f"""# {self.user_data.get('business_name')} - B2B Lead Generation System
 
@@ -738,34 +738,34 @@ TONE:
 """
         for module in module_results:
             summary += f"- [{module['display_name']}](analysis_engine/{module['name']}.md)\n"
-        
+
         with open(f"{self.base_dir}/README.md", "w", encoding="utf-8") as f:
             f.write(summary)
-        
+
         # Generate HTML report
         console.print("\n[bold cyan]📊 Generating HTML Report...[/bold cyan]")
         html_content = self.generate_html_report()
         with open(f"{self.base_dir}/report.html", "w", encoding="utf-8") as f:
             f.write(html_content)
-        
+
         # Final success message
         console.print("\n[bold green]✅ SUCCESS! Your B2B Lead System is Ready![/bold green]")
-        
+
         # Display results table
         table = Table(title="Generated Modules", border_style="green")
         table.add_column("Module", style="cyan")
         table.add_column("File", style="green")
         table.add_column("Status", style="yellow")
-        
+
         for module in module_results:
             table.add_row(
                 module['display_name'],
                 module['name'] + '.md',
                 "✅ Generated"
             )
-        
+
         console.print(table)
-        
+
         # Next steps panel
         console.print(Panel(
             f"[bold cyan]📂 Output Directory:[/bold cyan] {self.base_dir}\n\n"
@@ -785,15 +785,15 @@ def create_b2b_config():
     if os.path.exists("child_factory.yaml"):
         with open("child_factory.yaml", "r", encoding="utf-8") as f:
             config = yaml.safe_load(f)
-        
+
         # Modify config for B2B focus
         config['factory']['product_name'] = "B2B SaaS Lead Generator – Find High-Value Clients on Reddit"
         config['factory']['tagline'] = "Turn Reddit discussions into qualified B2B leads and partnerships"
         config['factory']['description'] = "An AI tool that scans Reddit to find businesses and professionals actively seeking your B2B solution"
-        
+
         with open("b2b_lead_factory.yaml", "w", encoding="utf-8") as f:
             yaml.dump(config, f, allow_unicode=True, sort_keys=False)
-        
+
         return True
     return False
 
@@ -805,16 +805,16 @@ def main():
                        help='Quick mode - skip interactive prompts')
     parser.add_argument('--create-config', action='store_true',
                        help='Create B2B config from original and exit')
-    
+
     args = parser.parse_args()
-    
+
     if args.create_config:
         if create_b2b_config():
             console.print("[green]✅ Created b2b_lead_factory.yaml successfully[/green]")
         else:
             console.print("[red]❌ Could not create config - child_factory.yaml not found[/red]")
         sys.exit(0)
-    
+
     # Check if config exists, if not create from original
     if not os.path.exists(args.config) and args.config == 'b2b_lead_factory.yaml':
         console.print("[yellow]⚠️  B2B config not found. Would you like to create it from child_factory.yaml?[/yellow]")
@@ -827,10 +827,10 @@ def main():
         else:
             console.print("[red]❌ Cannot continue without configuration[/red]")
             sys.exit(1)
-    
+
     # Run the factory
     factory = B2BLeadFactory(args.config)
-    
+
     if args.quick:
         # Quick mode with defaults
         factory.user_data = {
@@ -845,31 +845,31 @@ def main():
         }
         factory.base_dir = factory._setup_output_directory()
         console.print("[yellow]⚡ Quick mode enabled - using default values[/yellow]")
-        
+
         # Generate modules
         console.print("\n[bold cyan]🔨 Generating Your Lead System...[/bold cyan]")
-        
+
         module_results = []
         for module in factory.modules:
             console.print(f"  📝 Generating {module['display_name']}...")
             prompt = factory.build_prompt(module, factory.user_data)
             result = factory.generate_content(prompt, module['name'])
-            
+
             folder = f"{factory.base_dir}/analysis_engine"
             os.makedirs(folder, exist_ok=True)
-            
+
             file_path = f"{folder}/{module['name']}.md"
             with open(file_path, "w", encoding="utf-8") as f:
                 f.write(result)
-            
+
             module_results.append(module['display_name'])
-        
+
         # Generate HTML report
         console.print("\n[bold cyan]📊 Generating HTML Report...[/bold cyan]")
         html_content = factory.generate_html_report()
         with open(f"{factory.base_dir}/report.html", "w", encoding="utf-8") as f:
             f.write(html_content)
-        
+
         console.print(f"\n[bold green]✅ Lead system generated in: {factory.base_dir}[/bold green]")
         console.print(f"📊 Open [cyan]{factory.base_dir}/report.html[/cyan] in your browser")
     else:

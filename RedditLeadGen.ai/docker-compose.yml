@@ -1,178 +1,54 @@
 version: '3.8'
 
 services:
-  # PostgreSQL Database
-  db:
-    image: postgres:14-alpine
-    container_name: redditleadgen_db
-    environment:
-      - POSTGRES_USER=${DB_USER:-postgres}
-      - POSTGRES_PASSWORD=${DB_PASSWORD:-postgres}
-      - POSTGRES_DB=${DB_NAME:-redditleadgen}
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    ports:
-      - "5432:5432"
-    networks:
-      - redditleadgen_network
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
-  # Redis for caching and message broker
-  redis:
-    image: redis:7-alpine
-    container_name: redditleadgen_redis
-    ports:
-      - "6379:6379"
-    networks:
-      - redditleadgen_network
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
-  # Flask Web Application
   web:
     build: .
-    container_name: redditleadgen_web
-    command: gunicorn --bind 0.0.0.0:5000 --workers 4 --threads 2 --timeout 120 run:app
-    volumes:
-      - ./instance:/app/instance
-      - ./logs:/app/logs
-      - ./products:/app/products
-      - ./static:/app/static
     ports:
       - "5000:5000"
     environment:
-      - FLASK_ENV=${FLASK_ENV:-production}
-      - DATABASE_URL=postgresql://${DB_USER:-postgres}:${DB_PASSWORD:-postgres}@db:5432/${DB_NAME:-redditleadgen}
-      - REDIS_URL=redis://redis:6379/0
-      - SECRET_KEY=${SECRET_KEY:-your-secret-key-here}
-      - GROQ_KEY=${GROQ_KEY}
-      - STRIPE_PUBLIC_KEY=${STRIPE_PUBLIC_KEY}
-      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
-      - REDDIT_CLIENT_ID=${REDDIT_CLIENT_ID}
-      - REDDIT_CLIENT_SECRET=${REDDIT_CLIENT_SECRET}
-    depends_on:
-      db:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-    networks:
-      - redditleadgen_network
-    restart: unless-stopped
-
-  # Celery Worker for background tasks
-  celery_worker:
-    build: .
-    container_name: redditleadgen_celery
-    command: celery -A app.tasks.celery worker --loglevel=info --concurrency=4
-    volumes:
-      - ./instance:/app/instance
-      - ./logs:/app/logs
-      - ./products:/app/products
-    environment:
-      - FLASK_ENV=${FLASK_ENV:-production}
-      - DATABASE_URL=postgresql://${DB_USER:-postgres}:${DB_PASSWORD:-postgres}@db:5432/${DB_NAME:-redditleadgen}
-      - REDIS_URL=redis://redis:6379/0
+      - FLASK_ENV=production
       - GROQ_KEY=${GROQ_KEY}
       - REDDIT_CLIENT_ID=${REDDIT_CLIENT_ID}
       - REDDIT_CLIENT_SECRET=${REDDIT_CLIENT_SECRET}
+      - REDDIT_USER_AGENT=${REDDIT_USER_AGENT:-RedditLeadGen/1.0}
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
     depends_on:
-      - db
       - redis
-      - web
-    networks:
-      - redditleadgen_network
-    restart: unless-stopped
+      - db
+    env_file:
+      - .env
 
-  # Celery Beat for scheduled tasks
-  celery_beat:
+  redis:
+    image: redis:6-alpine
+    ports:
+      - "6379:6379"
+
+  db:
+    image: postgres:13-alpine
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=redditleadgen
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  worker:
     build: .
-    container_name: redditleadgen_beat
-    command: celery -A app.tasks.celery beat --loglevel=info
-    volumes:
-      - ./instance:/app/instance
-      - ./logs:/app/logs
+    command: celery -A app.celery_app worker --loglevel=info
     environment:
-      - FLASK_ENV=${FLASK_ENV:-production}
-      - DATABASE_URL=postgresql://${DB_USER:-postgres}:${DB_PASSWORD:-postgres}@db:5432/${DB_NAME:-redditleadgen}
-      - REDIS_URL=redis://redis:6379/0
-    depends_on:
-      - db
-      - redis
-      - web
-      - celery_worker
-    networks:
-      - redditleadgen_network
-    restart: unless-stopped
-
-  # Nginx reverse proxy
-  nginx:
-    image: nginx:alpine
-    container_name: redditleadgen_nginx
-    volumes:
-      - ./nginx.conf:/etc/nginx/nginx.conf
-      - ./static:/static
-    ports:
-      - "80:80"
-      - "443:443"
-    depends_on:
-      - web
-    networks:
-      - redditleadgen_network
-    restart: unless-stopped
-
-  # Flower for monitoring Celery tasks
-  flower:
-    image: mher/flower:latest
-    container_name: redditleadgen_flower
-    command: celery flower --broker=redis://redis:6379/0 --port=5555
-    ports:
-      - "5555:5555"
-    environment:
-      - FLOWER_BASIC_AUTH=${FLOWER_USER:-admin}:${FLOWER_PASSWORD:-admin}
+      - GROQ_KEY=${GROQ_KEY}
+      - REDDIT_CLIENT_ID=${REDDIT_CLIENT_ID}
+      - REDDIT_CLIENT_SECRET=${REDDIT_CLIENT_SECRET}
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
     depends_on:
       - redis
-      - celery_worker
-    networks:
-      - redditleadgen_network
-    restart: unless-stopped
-
-  # Backup service (optional)
-  backup:
-    image: postgres:14-alpine
-    container_name: redditleadgen_backup
-    volumes:
-      - ./backups:/backups
-    environment:
-      - POSTGRES_USER=${DB_USER:-postgres}
-      - POSTGRES_PASSWORD=${DB_PASSWORD:-postgres}
-      - POSTGRES_DB=${DB_NAME:-redditleadgen}
-    entrypoint: |
-      sh -c '
-      while true; do
-        echo "🔄 Creating database backup..."
-        PGPASSWORD=$$POSTGRES_PASSWORD pg_dump -h db -U $$POSTGRES_USER $$POSTGRES_DB > /backups/backup_$$(date +%Y%m%d_%H%M%S).sql
-        echo "✅ Backup created. Sleeping for 24 hours..."
-        sleep 86400
-      done
-      '
-    depends_on:
       - db
-    networks:
-      - redditleadgen_network
-    restart: unless-stopped
-
-networks:
-  redditleadgen_network:
-    driver: bridge
+    env_file:
+      - .env
 
 volumes:
   postgres_data:

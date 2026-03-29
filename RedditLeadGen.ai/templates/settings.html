@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Settings - RedditLeadGen{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-8">
+    <div class="bg-white rounded-xl shadow-sm border p-8">
+        <h1 class="text-2xl font-bold mb-6">Account Settings</h1>
+
+        <div class="space-y-8">
+            <!-- Subscription -->
+            <div>
+                <h3 class="text-lg leading-6 font-medium text-gray-900">Subscription Plan</h3>
+                <div class="mt-2 max-w-xl text-sm text-gray-500">
+                    <p>Current plan: <strong>{{ current_user.subscription_status|title }}</strong></p>
+                    <p>Credits remaining: <strong>{{ current_user.credits }}</strong></p>
+                </div>
+                <div class="mt-5">
+                    <a href="/pricing" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Manage Subscription
+                    </a>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-200 pt-8">
+                <h3 class="text-lg leading-6 font-medium text-gray-900">API Keys</h3>
+                <p class="mt-1 text-sm text-gray-500">Manage your Groq and Reddit API keys.</p>
+                <div class="mt-6">
+                    <form action="/settings/api" method="POST">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
+                            <div class="sm:col-span-4">
+                                <label for="groq_key" class="block text-sm font-medium text-gray-700">Groq API Key</label>
+                                <div class="mt-1 flex rounded-md shadow-sm">
+                                    <input type="password" name="groq_key" id="groq_key" class="flex-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full min-w-0 rounded-md sm:text-sm border-gray-300" placeholder="gsk_...">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-5">
+                            <button type="button" class="bg-white border border-gray-300 rounded-md shadow-sm py-2 px-4 inline-flex justify-center text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                Save API Keys
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-200 pt-8">
+                <h3 class="text-lg leading-6 font-medium text-red-600">Danger Zone</h3>
+                <p class="mt-1 text-sm text-gray-500">Permanently delete your account and all associated data.</p>
+                <div class="mt-5">
+                    <button type="button" class="inline-flex items-center justify-center px-4 py-2 border border-transparent font-medium rounded-md text-red-700 bg-red-100 hover:bg-red-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:text-sm">
+                        Delete Account
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

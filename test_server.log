@@ -1,0 +1,135 @@
+INFO:config:✅ Loaded factory config: B2B Lead Factory
+INFO:config:✅ Loaded factory config: B2B Lead Factory
+INFO:config:📊 Available factories: B2B Lead Factory
+/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/flask_limiter/extension.py:308: UserWarning: Using the in-memory storage for tracking rate limits as no storage was explicitly specified. This is not recommended for production use. See: https://flask-limiter.readthedocs.io#configuring-a-storage-backend for documentation about configuring the storage backend.
+  warnings.warn(
+INFO:app:✅ Flask application created
+ * Serving Flask app 'app'
+ * Debug mode: on
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug: * Restarting with stat
+INFO:config:✅ Loaded factory config: B2B Lead Factory
+INFO:config:✅ Loaded factory config: B2B Lead Factory
+INFO:config:📊 Available factories: B2B Lead Factory
+/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/flask_limiter/extension.py:308: UserWarning: Using the in-memory storage for tracking rate limits as no storage was explicitly specified. This is not recommended for production use. See: https://flask-limiter.readthedocs.io#configuring-a-storage-backend for documentation about configuring the storage backend.
+  warnings.warn(
+INFO:app:✅ Flask application created
+WARNING:werkzeug: * Debugger is active!
+INFO:werkzeug: * Debugger PIN: 631-326-424
+INFO:werkzeug:127.0.0.1 - - [29/Mar/2026 20:55:27] "GET /auth/signup HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [29/Mar/2026 20:55:27] "[32mPOST /auth/signup HTTP/1.1[0m" 302 -
+INFO:werkzeug:127.0.0.1 - - [29/Mar/2026 20:55:27] "GET /auth/signup HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [29/Mar/2026 20:55:27] "GET /auth/login HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [29/Mar/2026 20:55:28] "[32mPOST /auth/login HTTP/1.1[0m" 302 -
+INFO:werkzeug:127.0.0.1 - - [29/Mar/2026 20:55:28] "[35m[1mGET /dashboard HTTP/1.1[0m" 500 -
+Traceback (most recent call last):
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/flask/app.py", line 2213, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/flask/app.py", line 2193, in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/RedditLeadGen.ai/app/routes.py", line 59, in dashboard
+    return render_template(
+           ^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/app/RedditLeadGen.ai/templates/dashboard.html", line 2, in top-level template code
+    {% extends "base.html" %}
+  File "/app/RedditLeadGen.ai/templates/base.html", line 143, in top-level template code
+    {% block content %}{% endblock %}
+  File "/app/RedditLeadGen.ai/templates/dashboard.html", line 83, in block 'content'
+    value="{{ current_user.business_data.keywords }}"
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/jinja2/environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'app.models.User object' has no attribute 'business_data'
+INFO:werkzeug:127.0.0.1 - - [29/Mar/2026 20:55:28] "[35m[1mGET /dashboard HTTP/1.1[0m" 500 -
+Traceback (most recent call last):
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/flask/app.py", line 2213, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/flask/app.py", line 2193, in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/RedditLeadGen.ai/app/routes.py", line 59, in dashboard
+    return render_template(
+           ^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/app/RedditLeadGen.ai/templates/dashboard.html", line 2, in top-level template code
+    {% extends "base.html" %}
+  File "/app/RedditLeadGen.ai/templates/base.html", line 143, in top-level template code
+    {% block content %}{% endblock %}
+  File "/app/RedditLeadGen.ai/templates/dashboard.html", line 83, in block 'content'
+    value="{{ current_user.business_data.keywords }}"
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/site-packages/jinja2/environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'app.models.User object' has no attribute 'business_data'
+INFO:werkzeug:127.0.0.1 - - [29/Mar/2026 20:55:28] "GET /profile HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [29/Mar/2026 20:55:28] "GET /settings HTTP/1.1" 200 -
+INFO:app:✅ Flask application created
+INFO:app.tasks:🚀 Starting lead search 6
+WARNING:app.utils:⚠️ lead_generator.py not available: cannot import name 'data_processor' from partially initialized module 'app.utils' (most likely due to a circular import) (/app/RedditLeadGen.ai/app/utils/__init__.py)
+INFO:app.utils:✅ Utils module initialized
+INFO:app.utils:  - RedditScraper available
+WARNING:app.utils.reddit_scraper:⚠️ Reddit API credentials not found. Using read-only mode with limited access.
+ERROR:app.utils.reddit_scraper:❌ Failed to authenticate with Reddit: Required configuration setting 'client_id' missing.
+This setting can be provided in a praw.ini file, as a keyword argument to the Reddit class constructor, or as an environment variable.
+INFO:app.utils.reddit_scraper:✅ RedditScraper initialized
+INFO:app.utils.lead_generator:✅ LeadGenerator initialized for user 1
+INFO:app.utils.lead_generator:ℹ️ Using mock data generator for leads.
+INFO:app.utils.lead_generator:✅ Found 10 leads
+ERROR:app.tasks:❌ Search 6 failed: 'comments'
+ERROR:app.api:Error in synchronous search: 'comments'
+INFO:werkzeug:127.0.0.1 - - [29/Mar/2026 20:55:28] "[35m[1mPOST /api/leads/search HTTP/1.1[0m" 500 -
+INFO:werkzeug:127.0.0.1 - - [29/Mar/2026 20:55:28] "GET /api/leads/export HTTP/1.1" 200 -
