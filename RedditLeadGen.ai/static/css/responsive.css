@@ -1,0 +1,190 @@
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .container {
+        max-width: 960px;
+    }
+}
+
+@media (max-width: 992px) {
+    .container {
+        max-width: 720px;
+    }
+    
+    .grid-cols-3,
+    .grid-cols-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        max-width: 540px;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    .grid-cols-2,
+    .grid-cols-3,
+    .grid-cols-4 {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Navigation */
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 80%;
+        height: 100vh;
+        background: white;
+        box-shadow: var(--shadow-lg);
+        transition: left 0.3s ease;
+        z-index: 1000;
+        padding: 2rem;
+    }
+    
+    .nav-menu.active {
+        left: 0;
+    }
+    
+    .nav-toggle {
+        display: block;
+    }
+    
+    /* Tables */
+    .table-responsive {
+        overflow-x: auto;
+        display: block;
+    }
+    
+    /* Cards */
+    .card-grid {
+        gap: 1rem;
+    }
+    
+    /* Forms */
+    .form-row {
+        flex-direction: column;
+    }
+    
+    .form-row > * {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+    
+    /* Buttons */
+    .btn-group {
+        flex-direction: column;
+    }
+    
+    .btn-group .btn {
+        width: 100%;
+        margin: 0.25rem 0;
+    }
+    
+    /* Dashboard */
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* Modals */
+    .modal {
+        width: 95%;
+        margin: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.75rem; }
+    h3 { font-size: 1.5rem; }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .btn {
+        padding: 0.5rem 1rem;
+    }
+    
+    .badge {
+        font-size: 0.7rem;
+    }
+    
+    /* Hide secondary columns in tables */
+    .table td:nth-child(3),
+    .table td:nth-child(4),
+    .table th:nth-child(3),
+    .table th:nth-child(4) {
+        display: none;
+    }
+}
+
+/* Print styles */
+@media print {
+    .no-print,
+    nav,
+    footer,
+    .btn,
+    .modal-backdrop {
+        display: none !important;
+    }
+    
+    body {
+        background: white;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+    
+    table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+    
+    th, td {
+        border: 1px solid #ddd;
+        padding: 0.5rem;
+    }
+}
+
+/* Dark mode support (optional) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --neutral-50: #1a1a1a;
+        --neutral-100: #2d2d2d;
+        --neutral-200: #404040;
+        --neutral-300: #666;
+        --neutral-400: #999;
+        --neutral-500: #b3b3b3;
+        --neutral-600: #ccc;
+        --neutral-700: #e6e6e6;
+        --neutral-800: #f0f0f0;
+        --neutral-900: #fff;
+    }
+    
+    body {
+        background: #111;
+        color: #f0f0f0;
+    }
+    
+    .card,
+    .modal,
+    .dropdown-menu {
+        background: #1a1a1a;
+        border-color: #333;
+    }
+    
+    input,
+    select,
+    textarea {
+        background: #2d2d2d;
+        border-color: #404040;
+        color: #f0f0f0;
+    }
+}

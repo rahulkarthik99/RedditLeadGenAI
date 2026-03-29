@@ -1,0 +1,248 @@
+{% extends "base.html" %}
+
+{% block title %}Pricing - RedditLeadGen{% endblock %}
+
+{% block content %}
+<div class="bg-gradient-to-br from-indigo-600 to-purple-600 text-white py-20">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">Simple, Transparent Pricing</h1>
+        <p class="text-xl opacity-90 mb-10 max-w-3xl mx-auto">
+            Choose the plan that's right for your business. All plans include a 7-day free trial.
+        </p>
+        
+        <!-- Billing Toggle -->
+        <div class="flex justify-center items-center space-x-4 mb-8">
+            <span class="text-lg font-medium">Monthly</span>
+            <button onclick="toggleBilling('monthly')" id="monthlyBtn" class="bg-white text-indigo-600 px-8 py-3 rounded-full font-semibold shadow-lg">Monthly</button>
+            <button onclick="toggleBilling('yearly')" id="yearlyBtn" class="bg-indigo-500 text-white px-8 py-3 rounded-full font-semibold hover:bg-indigo-400 transition">Yearly <span class="text-sm opacity-75">(Save 20%)</span></button>
+            <span class="text-lg font-medium">Yearly</span>
+        </div>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 py-20">
+    <!-- Pricing Cards -->
+    <div class="grid md:grid-cols-3 gap-8 -mt-32">
+        <!-- Starter Plan -->
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden transform hover:scale-105 transition duration-300">
+            <div class="p-8">
+                <h3 class="text-2xl font-bold mb-2">Starter</h3>
+                <div class="text-4xl font-bold mb-4">
+                    <span class="monthly-price">$49</span>
+                    <span class="yearly-price hidden">$39</span>
+                    <span class="text-lg font-normal text-gray-500">/month</span>
+                </div>
+                <p class="text-gray-600 mb-6">Perfect for solopreneurs and small businesses</p>
+                
+                <ul class="text-left space-y-4 mb-8">
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                        <span><span class="font-semibold">50 leads</span> per month</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                        <span><span class="font-semibold">5 keywords</span> tracked</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                        <span>Basic analytics dashboard</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                        <span>Email support</span>
+                    </li>
+                    <li class="flex items-start text-gray-400">
+                        <i class="fas fa-times mt-1 mr-3"></i>
+                        <span>API access</span>
+                    </li>
+                    <li class="flex items-start text-gray-400">
+                        <i class="fas fa-times mt-1 mr-3"></i>
+                        <span>Team collaboration</span>
+                    </li>
+                </ul>
+                
+                <a href="/signup?plan=starter&billing=monthly" class="block w-full bg-indigo-600 text-white text-center py-3 rounded-lg hover:bg-indigo-700 transition font-semibold monthly-price">
+                    Start Free Trial
+                </a>
+                <a href="/signup?plan=starter&billing=yearly" class="block w-full bg-indigo-600 text-white text-center py-3 rounded-lg hover:bg-indigo-700 transition font-semibold yearly-price hidden">
+                    Start Free Trial
+                </a>
+            </div>
+        </div>
+        
+        <!-- Pro Plan (Popular) -->
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden transform hover:scale-105 transition duration-300 border-4 border-indigo-500 relative">
+            <div class="absolute top-0 right-0 bg-indigo-500 text-white px-4 py-1 rounded-bl-lg font-semibold">
+                Most Popular
+            </div>
+            <div class="p-8">
+                <h3 class="text-2xl font-bold mb-2">Pro</h3>
+                <div class="text-4xl font-bold mb-4">
+                    <span class="monthly-price">$99</span>
+                    <span class="yearly-price hidden">$79</span>
+                    <span class="text-lg font-normal text-gray-500">/month</span>
+                </div>
+                <p class="text-gray-600 mb-6">For growing teams and agencies</p>
+                
+                <ul class="text-left space-y-4 mb-8">
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                        <span><span class="font-semibold">200 leads</span> per month</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                        <span><span class="font-semibold">20 keywords</span> tracked</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                        <span>Advanced analytics dashboard</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                        <span>Priority email support</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                        <span>API access</span>
+                    </li>
+                    <li class="flex items-start text-gray-400">
+                        <i class="fas fa-times mt-1 mr-3"></i>
+                        <span>Team collaboration</span>
+                    </li>
+                </ul>
+                
+                <a href="/signup?plan=pro&billing=monthly" class="block w-full bg-indigo-600 text-white text-center py-3 rounded-lg hover:bg-indigo-700 transition font-semibold monthly-price">
+                    Start Free Trial
+                </a>
+                <a href="/signup?plan=pro&billing=yearly" class="block w-full bg-indigo-600 text-white text-center py-3 rounded-lg hover:bg-indigo-700 transition font-semibold yearly-price hidden">
+                    Start Free Trial
+                </a>
+            </div>
+        </div>
+        
+        <!-- Business Plan -->
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden transform hover:scale-105 transition duration-300">
+            <div class="p-8">
+                <h3 class="text-2xl font-bold mb-2">Business</h3>
+                <div class="text-4xl font-bold mb-4">
+                    <span class="monthly-price">$249</span>
+                    <span class="yearly-price hidden">$199</span>
+                    <span class="text-lg font-normal text-gray-500">/month</span>
+                </div>
+                <p class="text-gray-600 mb-6">For enterprises and power users</p>
+                
+                <ul class="text-left space-y-4 mb-8">
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                        <span><span class="font-semibold">Unlimited leads</span></span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                        <span><span class="font-semibold">50+ keywords</span> tracked</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                        <span>Custom analytics & reports</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                        <span>Dedicated account manager</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                        <span>API access</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                        <span>Team collaboration</span>
+                    </li>
+                </ul>
+                
+                <a href="/signup?plan=business&billing=monthly" class="block w-full bg-indigo-600 text-white text-center py-3 rounded-lg hover:bg-indigo-700 transition font-semibold monthly-price">
+                    Start Free Trial
+                </a>
+                <a href="/signup?plan=business&billing=yearly" class="block w-full bg-indigo-600 text-white text-center py-3 rounded-lg hover:bg-indigo-700 transition font-semibold yearly-price hidden">
+                    Start Free Trial
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Enterprise Section -->
+    <div class="mt-16 bg-gray-50 rounded-2xl p-8 text-center">
+        <h3 class="text-2xl font-bold mb-4">Need a custom plan?</h3>
+        <p class="text-gray-600 mb-6 max-w-2xl mx-auto">
+            For large teams, enterprises, or custom requirements, we offer tailored solutions.
+        </p>
+        <a href="/contact-sales" class="inline-block bg-indigo-600 text-white px-8 py-3 rounded-lg hover:bg-indigo-700 transition font-semibold">
+            Contact Sales
+        </a>
+    </div>
+    
+    <!-- FAQ Section -->
+    <div class="mt-20">
+        <h2 class="text-3xl font-bold text-center mb-12">Frequently Asked Questions</h2>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+            <div>
+                <h4 class="font-semibold mb-2">Can I change plans later?</h4>
+                <p class="text-gray-600">Yes, you can upgrade or downgrade your plan at any time from your account settings.</p>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-2">Is there a free trial?</h4>
+                <p class="text-gray-600">Yes! All plans include a 7-day free trial. No credit card required.</p>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-2">What payment methods do you accept?</h4>
+                <p class="text-gray-600">We accept all major credit cards via Stripe. Annual plans can be paid via invoice.</p>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-2">Can I cancel anytime?</h4>
+                <p class="text-gray-600">Absolutely. You can cancel your subscription at any time with no questions asked.</p>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-2">Do you offer refunds?</h4>
+                <p class="text-gray-600">We offer a 30-day money-back guarantee if you're not satisfied with our service.</p>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-2">What happens to my data if I cancel?</h4>
+                <p class="text-gray-600">You can export all your data before canceling. We'll keep it for 30 days after cancellation.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- CTA -->
+    <div class="mt-20 text-center">
+        <h3 class="text-2xl font-bold mb-4">Ready to start generating B2B leads?</h3>
+        <p class="text-gray-600 mb-8">Join 500+ companies already using RedditLeadGen.</p>
+        <a href="/signup" class="inline-block bg-indigo-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-indigo-700 transition shadow-lg">
+            Start Your 7-Day Free Trial
+        </a>
+    </div>
+</div>
+
+<script>
+    let billing = 'monthly';
+    
+    function toggleBilling(period) {
+        billing = period;
+        
+        // Update button styles
+        document.getElementById('monthlyBtn').className = period === 'monthly' 
+            ? 'bg-white text-indigo-600 px-8 py-3 rounded-full font-semibold shadow-lg'
+            : 'bg-indigo-500 text-white px-8 py-3 rounded-full font-semibold hover:bg-indigo-400';
+        
+        document.getElementById('yearlyBtn').className = period === 'yearly'
+            ? 'bg-white text-indigo-600 px-8 py-3 rounded-full font-semibold shadow-lg'
+            : 'bg-indigo-500 text-white px-8 py-3 rounded-full font-semibold hover:bg-indigo-400';
+        
+        // Toggle prices
+        document.querySelectorAll('.monthly-price').forEach(el => {
+            el.classList.toggle('hidden', period !== 'monthly');
+        });
+        document.querySelectorAll('.yearly-price').forEach(el => {
+            el.classList.toggle('hidden', period !== 'yearly');
+        });
+    }
+</script>
+{% endblock %}

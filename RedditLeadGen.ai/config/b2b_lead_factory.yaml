@@ -1,0 +1,79 @@
+factory:
+  name: B2B Lead Factory
+  version: '2.0'
+  product_name: B2B SaaS Lead Generator – Find High-Value Clients on Reddit
+  tagline: Turn Reddit discussions into qualified B2B leads and partnerships
+  description: An AI tool that scans Reddit to find businesses and professionals actively
+    seeking your B2B solution
+  output_structure:
+    base_dir: data/users/{user_id}/history
+    folders:
+    - history
+    - insights
+    - outreach
+modules:
+- name: b2b_keyword_analyzer
+  display_name: High-Intent B2B Keywords
+  icon: 🎯
+  purpose: Identify the specific problems, pain points, and buying signals used by
+    businesses and professionals in your niche.
+  user_prompt: Let's find the conversations where potential clients are openly discussing
+    their needs.
+  output:
+  - pain_points: Business challenges and operational frustrations they mention
+  - solution_requests: Explicit requests for tools, services, or recommendations
+  - comparison_queries: Discussions where users compare different vendors (like you)
+  - decision_factors: What they prioritize (pricing, features, integrations, support)
+- name: decision_maker_subreddits
+  display_name: Communities Where Decisions Are Made
+  icon: 💼
+  purpose: Find subreddits where your ideal customers (founders, managers, engineers)
+    seek advice.
+  user_prompt: Let's pinpoint the professional communities where your customers hang
+    out.
+  output:
+  - professional_hubs: Top subreddits for your industry (e.g., r/SaaS, r/marketing,
+      r/startups, r/engineering)
+  - decision_maker_titles: Job titles of people to look for in these communities
+  - discussion_analysis: What kind of B2B problems are being solved here daily
+  - engagement_etiquette: How to contribute value without being seen as spam
+- name: b2b_lead_generator
+  display_name: High-Value Lead Examples
+  icon: 💎
+  purpose: Generate realistic examples of Reddit posts that represent qualified B2B
+    leads.
+  user_prompt: Here are the exact types of posts you should be looking for to find
+    your next client.
+  output:
+  - sample_posts: 5 example Reddit posts with titles showing clear buying intent
+  - pain_point: The specific business problem each user is trying to solve
+  - lead_score: 1-10 score based on budget, authority, need, and timeline (BANT)
+  - suggested_response: How to offer value that positions you as the solution
+- name: consultative_response_generator
+  display_name: Expert Replies That Convert
+  icon: 🤝
+  purpose: Create responses that establish authority and trust, moving conversations
+    from public threads to private DMs and demos.
+  user_prompt: Don't sell. Solve. Here's how to craft replies that turn readers into
+    leads.
+  output:
+  - response_templates: 3 templates that provide immediate value and ask a discovery
+      question
+  - dm_transition: How to naturally invite a user to a private conversation for a
+      deeper discussion
+  - credibility_builders: What to share (case studies, data points) that proves your
+      expertise
+  - soft_cta: The subtle calls-to-action that lead to demos or consultations
+- name: b2b_outreach_system
+  display_name: Your B2B Lead Engine
+  icon: ⚙️
+  purpose: Create a repeatable system for finding, engaging, and converting Reddit
+    users into B2B clients.
+  user_prompt: Here's your daily workflow to turn Reddit into a consistent source
+    of high-quality leads.
+  output:
+  - daily_routine: 15-minute daily workflow to scan, engage, and log activity
+  - crm_integration: How to track conversations, leads, and deals in your CRM
+  - success_metrics: KPIs to measure (e.g., conversations started, demos booked, deals
+      closed)
+  - scaling_plan: How to train a team member or use tools to scale your efforts

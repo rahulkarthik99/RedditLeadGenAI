@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+
+{% block title %}RedditLeadGen - Find High-Value B2B Clients on Reddit{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="gradient-bg text-white">
+    <div class="max-w-7xl mx-auto px-4 py-20 md:py-28">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                    Turn Reddit Discussions Into <span class="text-yellow-300">B2B Deals</span>
+                </h1>
+                <p class="text-xl opacity-90 mb-8">
+                    Find high-value clients actively seeking your solution. 
+                    Stop cold outreach, start warm conversations.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="/signup" class="bg-white text-indigo-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-100 transition shadow-xl text-center">
+                        Start 7-Day Free Trial
+                    </a>
+                    <a href="#demo" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-indigo-600 transition text-center">
+                        Watch Demo <i class="fas fa-play ml-2"></i>
+                    </a>
+                </div>
+                <p class="text-sm opacity-75 mt-4">
+                    <i class="fas fa-check-circle mr-1"></i> No credit card required
+                </p>
+            </div>
+            <div class="relative">
+                <img src="https://via.placeholder.com/600x400?text=Dashboard+Preview" alt="Dashboard Preview" class="rounded-lg shadow-2xl">
+                <div class="absolute -bottom-4 -left-4 bg-white text-gray-900 p-4 rounded-lg shadow-lg">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center text-white">
+                            <i class="fas fa-bolt text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold">New lead found!</p>
+                            <p class="text-sm text-gray-600">r/SaaS • 2 minutes ago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Social Proof -->
+<div class="bg-white border-y border-gray-200 py-8">
+    <div class="max-w-7xl mx-auto px-4">
+        <p class="text-center text-gray-600 mb-6">Trusted by 500+ B2B companies</p>
+        <div class="flex flex-wrap justify-center items-center gap-8 md:gap-12 opacity-50">
+            <span class="text-2xl font-bold text-gray-400">SaaSFlow</span>
+            <span class="text-2xl font-bold text-gray-400">DevTools</span>
+            <span class="text-2xl font-bold text-gray-400">CloudScale</span>
+            <span class="text-2xl font-bold text-gray-400">GrowthHackers</span>
+            <span class="text-2xl font-bold text-gray-400">StartupX</span>
+        </div>
+    </div>
+</div>
+
+<!-- Features -->
+<div id="features" class="max-w-7xl mx-auto px-4 py-20">
+    <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Everything You Need to Generate B2B Leads</h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+            Stop wasting time on cold outreach. Start having warm conversations with people who actually need your solution.
+        </p>
+    </div>
+    
+    <div class="grid md:grid-cols-3 gap-8">
+        <!-- Feature 1 -->
+        <div class="bg-white p-8 rounded-xl shadow-lg hover-scale">
+            <div class="w-14 h-14 gradient-bg rounded-lg flex items-center justify-center text-white text-2xl mb-6">
+                <i class="fas fa-search"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Smart Lead Detection</h3>
+            <p class="text-gray-600 mb-4">
+                AI-powered algorithm identifies posts where users are actively seeking solutions like yours.
+            </p>
+            <ul class="space-y-2 text-sm text-gray-600">
+                <li><i class="fas fa-check text-green-500 mr-2"></i>Buying intent analysis</li>
+                <li><i class="fas fa-check text-green-500 mr-2"></i>Keyword matching</li>
+                <li><i class="fas fa-check text-green-500 mr-2"></i>BANT scoring</li>
+            </ul>
+        </div>
+        
+        <!-- Feature 2 -->
+        <div class="bg-white p-8 rounded-xl shadow-lg hover-scale">
+            <div class="w-14 h-14 gradient-bg rounded-lg flex items-center justify-center text-white text-2xl mb-6">
+                <i class="fas fa-robot"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-3">AI-Powered Responses</h3>
+            <p class="text-gray-600 mb-4">
+                Generate personalized, non-spammy responses that provide value and start conversations.
+            </p>
+            <ul class="space-y-2 text-sm text-gray-600">
+                <li><i class="fas fa-check text-green-500 mr-2"></i>Context-aware replies</li>
+                <li><i class="fas fa-check text-green-500 mr-2"></i>Value-first approach</li>
+                <li><i class="fas fa-check text-green-500 mr-2"></i>A/B testing</li>
+            </ul>
+        </div>
+        
+        <!-- Feature 3 -->
+        <div class="bg-white p-8 rounded-xl shadow-lg hover-scale">
+            <div class="w-14 h-14 gradient-bg rounded-lg flex items-center justify-center text-white text-2xl mb-6">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Analytics Dashboard</h3>
+            <p class="text-gray-600 mb-4">
+                Track your lead generation performance and optimize your strategy over time.
+            </p>
+            <ul class="space-y-2 text-sm text-gray-600">
+                <li><i class="fas fa-check text-green-500 mr-2"></i>Real-time metrics</li>
+                <li><i class="fas fa-check text-green-500 mr-2"></i>ROI tracking</li>
+                <li><i class="fas fa-check text-green-500 mr-2"></i>Custom reports</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- How It Works -->
+<div id="how-it-works" class="bg-gray-100 py-20">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">How It Works</h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                Get started in minutes and see your first lead within hours.
+            </p>
+        </div>
+        
+        <div class="grid md:grid-cols-4 gap-8">
+            <!-- Step 1 -->
+            <div class="text-center">
+                <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">1</div>
+                <h3 class="text-xl font-bold mb-2">Set Up</h3>
+                <p class="text-gray-600">Enter your business info and target keywords</p>
+            </div>
+            
+            <!-- Step 2 -->
+            <div class="text-center">
+                <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">2</div>
+                <h3 class="text-xl font-bold mb-2">Discover</h3>
+                <p class="text-gray-600">Our AI finds high-intent discussions on Reddit</p>
+            </div>
+            
+            <!-- Step 3 -->
+            <div class="text-center">
+                <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">3</div>
+                <h3 class="text-xl font-bold mb-2">Engage</h3>
+                <p class="text-gray-600">Use AI-generated responses to start conversations</p>
+            </div>
+            
+            <!-- Step 4 -->
+            <div class="text-center">
+                <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">4</div>
+                <h3 class="text-xl font-bold mb-2">Convert</h3>
+                <p class="text-gray-600">Move conversations to DMs and close deals</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Testimonials -->
+<div id="testimonials" class="max-w-7xl mx-auto px-4 py-20">
+    <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Loved by B2B Founders</h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+            Join hundreds of companies generating leads on Reddit.
+        </p>
+    </div>
+    
+    <div class="grid md:grid-cols-3 gap-8">
+        <!-- Testimonial 1 -->
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+            <div class="flex items-center mb-4">
+                <div class="w-12 h-12 bg-gray-300 rounded-full mr-4"></div>
+                <div>
+                    <h4 class="font-bold">Sarah Johnson</h4>
+                    <p class="text-sm text-gray-600">Founder, SaaSFlow</p>
+                </div>
+            </div>
+            <p class="text-gray-700 mb-4">
+                "We got 50+ clients in 3 months using RedditLeadGen. Best ROI of any marketing tool we've used."
+            </p>
+            <div class="text-yellow-400">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+        </div>
+        
+        <!-- Testimonial 2 -->
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+            <div class="flex items-center mb-4">
+                <div class="w-12 h-12 bg-gray-300 rounded-full mr-4"></div>
+                <div>
+                    <h4 class="font-bold">Mike Chen</h4>
+                    <p class="text-sm text-gray-600">CMO, DevTools</p>
+                </div>
+            </div>
+            <p class="text-gray-700 mb-4">
+                "Finally, a non-spammy way to use Reddit. The AI responses sound like me, not a bot."
+            </p>
+            <div class="text-yellow-400">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+        </div>
+        
+        <!-- Testimonial 3 -->
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+            <div class="flex items-center mb-4">
+                <div class="w-12 h-12 bg-gray-300 rounded-full mr-4"></div>
+                <div>
+                    <h4 class="font-bold">Alex Rivera</h4>
+                    <p class="text-sm text-gray-600">Growth Lead, CloudScale</p>
+                </div>
+            </div>
+            <p class="text-gray-700 mb-4">
+                "At $99/month, we're getting $10k+ in new business. It's a no-brainer for any B2B company."
+            </p>
+            <div class="text-yellow-400">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="gradient-bg text-white py-20">
+    <div class="max-w-4xl mx-auto text-center px-4">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Start Finding B2B Leads Today</h2>
+        <p class="text-xl opacity-90 mb-8">
+            Join 500+ companies already using RedditLeadGen to grow their business.
+        </p>
+        <a href="/signup" class="bg-white text-indigo-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-100 transition shadow-xl inline-block">
+            Start Your 7-Day Free Trial
+        </a>
+        <p class="text-sm opacity-75 mt-4">
+            <i class="fas fa-check-circle mr-1"></i> No credit card required
+        </p>
+    </div>
+</div>
+{% endblock %}
