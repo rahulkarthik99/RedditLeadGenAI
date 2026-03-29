@@ -30,32 +30,36 @@ def dashboard():
     total_leads = Lead.query.filter_by(user_id=current_user.id).count()
     new_leads = Lead.query.filter_by(user_id=current_user.id, status='new').count()
     contacted = Lead.query.filter_by(user_id=current_user.id, status='contacted').count()
-    
+
     # Get recent leads
+    page = request.args.get('page', 1, type=int)
     recent_leads = Lead.query.filter_by(user_id=current_user.id)\
         .order_by(Lead.created_at.desc())\
-        .limit(10)\
-        .all()
-    
+        .paginate(page=page, per_page=10, error_out=False)
+    leads_items = recent_leads.items
+
     # Get keywords
     keywords = Keyword.query.filter_by(user_id=current_user.id, is_active=True).all()
-    
+
     # Get subreddits
     subreddits = UserSubreddit.query.filter_by(user_id=current_user.id, is_active=True).all()
-    
+
+    total_searches = SearchHistory.query.filter_by(user_id=current_user.id).count()
+
     stats = {
         'leads_found': total_leads,
+        'total_searches': total_searches,
         'new_leads': new_leads,
         'contacted': contacted,
         'engagement_rate': round((contacted / total_leads * 100) if total_leads > 0 else 0, 1),
         'conversion_rate': 0,  # Calculate based on your conversion tracking
         'leads_growth': 12  # Placeholder
     }
-    
+
     return render_template(
         'dashboard.html',
         stats=stats,
-        leads=recent_leads,
+        leads=leads_items, pagination=recent_leads,
         keywords=keywords,
         subreddits=subreddits
     )
